@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #171009;
+  --foreground: #f5efe6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* subtle grain overlay for warmth */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 3px 3px;
+  z-index: 1;
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-brand-500 hover:bg-brand-400 text-white font-semibold px-6 py-3 rounded-full transition-all hover:shadow-lg hover:shadow-brand-500/20;
+  }
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center bg-[#25D366] hover:bg-[#1fb558] text-white font-semibold px-6 py-3 rounded-full transition-all hover:shadow-lg hover:shadow-green-500/20;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center border border-white/15 hover:border-brand-400 text-white font-semibold px-6 py-3 rounded-full transition-colors;
+  }
+  .card {
+    @apply overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-all hover:border-brand-400/40 hover:bg-white/[0.05];
+  }
+}

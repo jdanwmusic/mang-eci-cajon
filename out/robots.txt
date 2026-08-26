@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mang-eci-cajon.pages.dev/sitemap.xml
