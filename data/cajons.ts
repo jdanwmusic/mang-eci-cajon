@@ -1,7 +1,7 @@
 // DATA PRODUK CAJON — MANG ECI CAJON
 // =========================================================
 // Tambah produk baru cukup menambah object di array `cajons`.
-// Foto: cajon-placeholder.svg sampai foto asli disediakan.
+// Setiap produk: image (foto utama) + gallery (array foto tambahan).
 // =========================================================
 
 export interface Cajon {
@@ -16,6 +16,7 @@ export interface Cajon {
   price?: number | null;
   status: 'ready' | 'pre-order' | 'sold-out';
   image: string;
+  gallery: string[];
 }
 
 export const cajons: Cajon[] = [
@@ -31,7 +32,8 @@ export const cajons: Cajon[] = [
     dimensions: '30 x 30 x 47 cm',
     price: 1250000,
     status: 'pre-order',
-    image: 'cajon-placeholder.jpg',
+    image: 'cajon-classic-1.jpg',
+    gallery: ['cajon-classic-1.jpg', 'cajon-classic-2.jpg'],
   },
   {
     slug: 'cajon-pro',
@@ -45,7 +47,8 @@ export const cajons: Cajon[] = [
     dimensions: '30 x 30 x 47 cm',
     price: 1900000,
     status: 'pre-order',
-    image: 'cajon-placeholder.jpg',
+    image: 'cajon-pro-1.jpg',
+    gallery: ['cajon-pro-1.jpg', 'cajon-pro-2.jpg'],
   },
   {
     slug: 'cajon-studio',
@@ -59,7 +62,8 @@ export const cajons: Cajon[] = [
     dimensions: '28 x 28 x 45 cm',
     price: 1600000,
     status: 'pre-order',
-    image: 'cajon-placeholder.jpg',
+    image: 'cajon-studio-1.jpg',
+    gallery: ['cajon-studio-1.jpg', 'cajon-studio-2.jpg'],
   },
 ];
 

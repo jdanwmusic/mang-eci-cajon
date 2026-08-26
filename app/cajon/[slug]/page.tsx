@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import CajonGallery from '@/components/CajonGallery';
 import { cajons, formatPrice } from '@/data/cajons';
 import { buildWhatsAppLink } from '@/data/config';
 
@@ -15,17 +16,14 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
   if (!cajon) notFound();
 
   const waLink = buildWhatsAppLink(`Halo MANG ECI CAJON, saya tertarik dengan ${cajon.name}. Apakah tersedia?`);
+  const galleryImages = cajon.gallery.length > 0 ? cajon.gallery : [cajon.image];
 
   return (
     <div className="grain min-h-screen bg-[#171009] text-[#f5efe6]">
       <Header />
       <main className="container-site py-12">
         <div className="grid gap-10 md:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0f0a06]">
-            <div className="aspect-square">
-              <img src={`/images/cajons/${cajon.image}`} alt={`${cajon.name} cajon`} className="h-full w-full object-contain p-6" />
-            </div>
-          </div>
+          <CajonGallery name={cajon.name} images={galleryImages} />
           <div>
             <span className={`rounded-full px-3 py-1 text-xs ${cajon.status === 'pre-order' ? 'bg-brand-500/20 text-brand-300' : cajon.status === 'ready' ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`}>
               {cajon.status === 'pre-order' ? 'Pre-order' : cajon.status === 'ready' ? 'Ready' : 'Terjual'}
@@ -54,7 +52,6 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
             <div className="mt-8">
               <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full flex-1">Pesan via WhatsApp</a>
             </div>
-            <p className="mt-3 text-xs text-white/40">* Gambar placeholder. Foto asli akan ditambahkan.</p>
           </div>
         </div>
       </main>
