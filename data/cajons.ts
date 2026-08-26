@@ -31,7 +31,7 @@ export const cajons: Cajon[] = [
     dimensions: '30 x 30 x 47 cm',
     price: 1250000,
     status: 'pre-order',
-    image: 'cajon-placeholder.svg',
+    image: 'cajon-placeholder.jpg',
   },
   {
     slug: 'cajon-pro',
@@ -45,7 +45,7 @@ export const cajons: Cajon[] = [
     dimensions: '30 x 30 x 47 cm',
     price: 1900000,
     status: 'pre-order',
-    image: 'cajon-placeholder.svg',
+    image: 'cajon-placeholder.jpg',
   },
   {
     slug: 'cajon-studio',
@@ -59,7 +59,7 @@ export const cajons: Cajon[] = [
     dimensions: '28 x 28 x 45 cm',
     price: 1600000,
     status: 'pre-order',
-    image: 'cajon-placeholder.svg',
+    image: 'cajon-placeholder.jpg',
   },
 ];
 
