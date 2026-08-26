@@ -47,7 +47,7 @@ export default function Home() {
             {/* Visual */}
             <div className="relative">
               <div className="mx-auto aspect-square max-w-md overflow-hidden rounded-3xl border border-white/10 bg-[#0f0a06] shadow-2xl shadow-black/40">
-                <img src="/images/cajons/cajon-placeholder.svg" alt="Cajon handmade MANG ECI CAJON" className="h-full w-full object-contain p-8" />
+                <img src="/images/cajons/cajon-classic-1.jpg" alt="Cajon handmade MANG ECI CAJON" className="h-full w-full object-contain p-8" />
               </div>
               <div className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-full bg-brand-500/20 blur-2xl"></div>
             </div>
@@ -125,7 +125,7 @@ export default function Home() {
             </div>
             <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0f0a06]">
               <div className="aspect-square p-8">
-                <img src="/images/cajons/cajon-placeholder.svg" alt="Cajon MANG ECI CAJON" className="h-full w-full object-contain" />
+                <img src="/images/cajons/cajon-pro-1.jpg" alt="Cajon MANG ECI CAJON" className="h-full w-full object-contain" />
               </div>
             </div>
           </div>
