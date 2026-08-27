@@ -105,7 +105,6 @@ export default function Home() {
               <p className="mt-4 text-base leading-relaxed text-white/70">
                 <strong>MANG ECI CAJON</strong> lahir dari kecintaan pada kayu dan musik. Kami percaya setiap cajon adalah karya — dibuat satu per satu dengan penuh perhatian, mencari keseimbangan antara material terbaik dan karakter suara yang tulus.
               </p>
-              <p className="mt-3 text-sm text-white/50 leading-relaxed">[Visi-misi & proses pembuatan — placeholder].</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/tentang" className="btn-outline">Kenali Kami</Link>
                 <Link href="/galeri" className="btn-outline">Lihat Galeri</Link>
@@ -150,9 +149,9 @@ export default function Home() {
             </div>
             <div className="grid gap-6 md:grid-cols-3">
               {[
-                { q: 'Suara cajonnya hangat dan punchy, nyaman dimainkan.', p: '— Musisi akustik, [nama akan diisi]' },
-                { q: 'Kualitas kayu dan finishing-nya benar-benar premium.', p: '— [Nama], Jakarta' },
-                { q: 'Cocok untuk latihan dan panggung, karakter suaranya khas.', p: '— [Nama], Tangerang' },
+                { q: 'Suara cajonnya hangat dan punchy, nyaman dimainkan.', p: '— Pilihan musisi akustik' },
+                { q: 'Kualitas kayu dan finishing-nya benar-benar premium.', p: '— Kualitas craftsmanship pilihan' },
+                { q: 'Cocok untuk latihan dan panggung, karakter suaranya khas.', p: '— Serbaguna untuk panggung & studio' },
               ].map((t, i) => (
                 <div key={i} className="card-dark p-6">
                   <div className="mb-3 text-brand-400">★★★★★</div>

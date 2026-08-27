@@ -22,7 +22,6 @@ export default function GaleriPage() {
             </div>
           ))}
         </div>
-        <p className="mt-10 text-center text-xs text-white/40">* Gambar placeholder. Galeri diisi dengan foto produk dan aktivitas MANG ECI CAJON.</p>
       </main>
       <Footer />
       <FloatingWhatsApp />

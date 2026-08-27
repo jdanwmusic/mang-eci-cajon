@@ -7,9 +7,9 @@ const faqs = [
   { q: 'Apa itu cajon?', a: 'Cajon adalah alat musik perkusi berbentuk kotak yang dimainkan dengan tangan. Bunyi dihasilkan dari pukulan pada bagian depan (tapa) dan samping.' },
   { q: 'Apakah cajon MANG ECI CAJON handmade?', a: 'Ya, setiap cajon dibuat dengan tangan dan penuh perhatian pada detail material serta kualitas suara.' },
   { q: 'Bagaimana cara memesan?', a: 'Pilih produk, klik tombol WhatsApp, lalu tentukan model dan detail pemesanan bersama tim kami.' },
-  { q: 'Kategori pengiriman ke mana saja?', a: '[Placeholder — isi cakupan pengiriman]. Untuk saat ini bisa dikonfirmasi via WhatsApp sesuai lokasi Anda.' },
+  { q: 'Kategori pengiriman ke mana saja?', a: 'Untuk informasi cakupan pengiriman dan ongkir, konfirmasi via WhatsApp sesuai lokasi Anda.' },
   { q: 'Apakah tersedia custom cajon?', a: 'Ya, kami melayani custom model, finishing, dan desain. Hubungi kami untuk konsultasi kebutuhan Anda.' },
-  { q: 'Bagaimana jika ada pertanyaan/garansi?', a: '[Placeholder — isi kebijakan garansi]. Hubungi kami via WhatsApp untuk info lebih lanjut.' },
+  { q: 'Bagaimana jika ada pertanyaan/garansi?', a: 'Hubungi kami via WhatsApp untuk info kebijakan garansi dan dukungan lebih lanjut.' },
 ];
 
 export default function FaqPage() {

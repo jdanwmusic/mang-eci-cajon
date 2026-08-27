@@ -10,7 +10,9 @@ export default function cajon({ params }: { params: { slug: string } }) {
   const cajon = cajons.find((c) => c.slug === params.slug);
   if (!cajon) return notFound();
 
-  const allImages = [cajon.image, ...(cajon.gallery ?? [])];
+  const allImages = [cajon.image, ...(cajon.gallery ?? [])].map(
+    (img) => `/images/cajons/${img}`
+  );
   const waLink = buildWhatsAppLink(
     `Halo MANG ECI CAJON, saya tertarik dengan ${cajon.name}. Apakah tersedia?`
   );
