@@ -8,28 +8,30 @@ interface Props {
 
 export default function CajonGallery({ name, images }: Props) {
   const [active, setActive] = useState(0);
+  const mainImg = images[active];
+
   return (
-    <div>
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0f0a06]">
-        <div className="aspect-square">
-          <img
-            src={`/images/cajons/${images[active]}`}
-            alt={`${name} cajon - foto ${active + 1}`}
-            className="h-full w-full object-contain p-6"
-          />
-        </div>
+    <div className="space-y-4">
+      <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50 aspect-square">
+        <img
+          src={mainImg}
+          alt={`${name} ${active + 1}`}
+          className="h-full w-full object-contain p-6"
+        />
       </div>
+
       {images.length > 1 && (
-        <div className="mt-4 flex gap-3">
+        <div className="flex gap-2 overflow-x-auto pb-2">
           {images.map((img, i) => (
             <button
-              key={`${img}-${i}`}
+              key={i}
               onClick={() => setActive(i)}
-              className={`h-20 w-20 overflow-hidden rounded-lg border-2 ${active === i ? 'border-brand-400' : 'border-white/10'} bg-[#0f0a06] transition-colors`}
-              aria-label={`Lihat foto ${i + 1}`}
-              aria-pressed={active === i}
+              className={`flex-shrink-0 h-20 w-20 rounded-xl border-2 overflow-hidden transition ${
+                i === active ? 'border-brand-500' : 'border-neutral-200'
+              }`}
+              aria-label={`Foto ${i + 1}`}
             >
-              <img src={`/images/cajons/${img}`} alt="" className="h-full w-full object-contain p-1" />
+              <img src={img} alt={`${name} ${i + 1}`} className="h-full w-full object-contain p-2" />
             </button>
           ))}
         </div>

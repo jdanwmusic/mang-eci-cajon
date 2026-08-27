@@ -6,51 +6,85 @@ import CajonGallery from '@/components/CajonGallery';
 import { cajons, formatPrice } from '@/data/cajons';
 import { buildWhatsAppLink } from '@/data/config';
 
-export function generateStaticParams() {
-  return cajons.map((c) => ({ slug: c.slug }));
-}
+export default function cajon({ params }: { params: { slug: string } }) {
+  const cajon = cajons.find((c) => c.slug === params.slug);
+  if (!cajon) return notFound();
 
-export default async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const cajon = cajons.find((c) => c.slug === slug);
-  if (!cajon) notFound();
-
-  const waLink = buildWhatsAppLink(`Halo MANG ECI CAJON, saya tertarik dengan ${cajon.name}. Apakah tersedia?`);
-  const galleryImages = cajon.gallery.length > 0 ? cajon.gallery : [cajon.image];
+  const allImages = [cajon.image, ...(cajon.gallery ?? [])];
+  const waLink = buildWhatsAppLink(
+    `Halo MANG ECI CAJON, saya tertarik dengan ${cajon.name}. Apakah tersedia?`
+  );
 
   return (
     <div className="grain min-h-screen bg-[#171009] text-[#f5efe6]">
       <Header />
-      <main className="container-site py-12">
-        <div className="grid gap-10 md:grid-cols-2">
-          <CajonGallery name={cajon.name} images={galleryImages} />
+      <main className="container-site py-12 md:py-20">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+          {/* Gallery */}
           <div>
-            <span className={`rounded-full px-3 py-1 text-xs ${cajon.status === 'pre-order' ? 'bg-brand-500/20 text-brand-300' : cajon.status === 'ready' ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`}>
-              {cajon.status === 'pre-order' ? 'Pre-order' : cajon.status === 'ready' ? 'Ready' : 'Terjual'}
-            </span>
-            <h1 className="font-heading mt-3 text-3xl font-bold md:text-4xl">{cajon.name}</h1>
-            <p className="mt-2 font-heading text-xl text-brand-300">{cajon.tagline}</p>
-            <p className="mt-4 font-heading text-2xl font-bold text-brand-300">{formatPrice(cajon.price)}</p>
+            <CajonGallery name={cajon.name} images={allImages} />
+          </div>
+
+          {/* Info */}
+          <div>
+            <div className="mb-4 flex items-center gap-3">
+              {cajon.status === 'pre-order' ? (
+                <span className="badge-warning">Pre-order</span>
+              ) : cajon.status === 'ready' ? (
+                <span className="badge-success">Ready</span>
+              ) : (
+                <span className="badge-soldout">Terjual</span>
+              )}
+            </div>
+            <h1 className="font-heading text-3xl font-bold md:text-4xl">{cajon.name}</h1>
+            <p className="mt-2 text-lg text-[#f5efe6]/70">{cajon.tagline}</p>
 
             <div className="mt-6">
-              <h3 className="font-heading text-lg font-bold">Deskripsi</h3>
-              <p className="mt-2 text-white/70 leading-relaxed">{cajon.fullDescription}</p>
+              <p className="text-sm text-white/50">Harga</p>
+              <p className="font-heading text-3xl font-extrabold text-brand-400">{formatPrice(cajon.price)}</p>
             </div>
 
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              <div>
-                <h4 className="font-heading font-bold text-brand-300">Material</h4>
-                <ul className="mt-2 space-y-1">{cajon.materials.map((m) => <li key={m} className="text-sm text-white/70">• {m}</li>)}</ul>
-              </div>
-              <div>
-                <h4 className="font-heading font-bold text-brand-300">Karakter Suara</h4>
-                <ul className="mt-2 space-y-1">{cajon.sound.map((s) => <li key={s} className="text-sm text-white/70">• {s}</li>)}</ul>
-              </div>
+            <div className="mt-6">
+              <h2 className="font-heading text-lg font-bold">Deskripsi</h2>
+              <p className="mt-2 text-base leading-relaxed text-white/70">{cajon.fullDescription}</p>
             </div>
-            {cajon.dimensions && <p className="mt-4 text-sm text-white/50">Dimensi: {cajon.dimensions}</p>}
 
-            <div className="mt-8">
-              <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full flex-1">Pesan via WhatsApp</a>
+            {cajon.materials && cajon.materials.length > 0 && (
+              <div className="mt-6">
+                <h2 className="font-heading text-lg font-bold">Material</h2>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {cajon.materials.map((m) => (
+                    <li key={m} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-white/70">{m}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {cajon.sound && cajon.sound.length > 0 && (
+              <div className="mt-6">
+                <h2 className="font-heading text-lg font-bold">Karakter Suara</h2>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {cajon.sound.map((s) => (
+                    <li key={s} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-white/70">{s}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {cajon.dimensions && (
+              <div className="mt-6">
+                <h2 className="font-heading text-lg font-bold">Dimensi</h2>
+                <p className="mt-1 text-sm text-white/70">{cajon.dimensions}</p>
+              </div>
+            )}
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn-whatsapp text-base">
+                Pesan via WhatsApp
+              </a>
+              <a href="/cajon" className="btn-outline text-base" style={{ background: '#fff', color: '#171009', border: '1px solid #e5e5e5', borderRadius: '9999px', padding: '0.75rem 1.5rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center' }}>
+                Kembali ke Katalog
+              </a>
             </div>
           </div>
         </div>
@@ -59,4 +93,8 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
       <FloatingWhatsApp />
     </div>
   );
+}
+
+export function generateStaticParams() {
+  return cajons.map((c) => ({ slug: c.slug }));
 }
