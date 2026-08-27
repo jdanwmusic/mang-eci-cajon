@@ -5,9 +5,11 @@ export default function Header() {
   const links = [
     { href: '/', label: 'Beranda' },
     { href: '/cajon', label: 'Produk' },
+    { href: '/cara-pembelian', label: 'Cara Pembelian' },
     { href: '/tentang', label: 'Tentang' },
     { href: '/galeri', label: 'Galeri' },
     { href: '/custom', label: 'Custom' },
+    { href: '/faq', label: 'FAQ' },
   ];
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#171009]/90 backdrop-blur">

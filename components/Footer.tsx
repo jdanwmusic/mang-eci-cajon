@@ -18,9 +18,11 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-white/60">
               <li><Link href="/" className="hover:text-brand-400">Beranda</Link></li>
               <li><Link href="/cajon" className="hover:text-brand-400">Produk</Link></li>
+              <li><Link href="/cara-pembelian" className="hover:text-brand-400">Cara Pembelian</Link></li>
               <li><Link href="/tentang" className="hover:text-brand-400">Tentang</Link></li>
               <li><Link href="/galeri" className="hover:text-brand-400">Galeri</Link></li>
               <li><Link href="/custom" className="hover:text-brand-400">Custom</Link></li>
+              <li><Link href="/faq" className="hover:text-brand-400">FAQ</Link></li>
             </ul>
           </div>
           <div>
