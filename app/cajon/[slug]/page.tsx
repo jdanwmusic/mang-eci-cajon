@@ -82,9 +82,7 @@ export default function cajon({ params }: { params: { slug: string } }) {
               <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn-whatsapp text-base">
                 Pesan via WhatsApp
               </a>
-              <a href="/cajon" className="btn-outline text-base" style={{ background: '#fff', color: '#171009', border: '1px solid #e5e5e5', borderRadius: '9999px', padding: '0.75rem 1.5rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center' }}>
-                Kembali ke Katalog
-              </a>
+              <a href="/cajon" className="btn-outline text-base">Kembali ke Katalog</a>
             </div>
           </div>
         </div>
