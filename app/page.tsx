@@ -36,7 +36,7 @@ export default function Home() {
             {/* Hero visual — produk foto asli */}
             <div className="relative mx-auto max-w-md">
               <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0f0a06] shadow-2xl shadow-black/40">
-                <img src="/images/cajons/cajon-classic-1.jpg" alt="Cajon handmade MANG ECI CAJON" className="h-full w-full object-contain p-6 md:p-8" />
+                <img src="/images/cajons/cajon-studio-1.jpg" alt="Cajon handmade MANG ECI CAJON" className="h-full w-full object-contain p-6 md:p-8" />
               </div>
               <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-brand-500/15 blur-2xl"></div>
             </div>
